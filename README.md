@@ -75,3 +75,16 @@ Chép file MP3/M4A bạn được phép sử dụng vào `public/audio/christmas
 ```
 
 Để `backgroundFile` rỗng sẽ phát giai điệu Giáng sinh dự phòng. `referenceVideo` chỉ ghi lại link YouTube tham khảo; link trang YouTube không phải file audio và không được dùng làm nguồn MP3. Hiệu ứng luôn chạy riêng và nhạc nền giảm âm lượng khi mở quà.
+
+## Thiệp QR trái tim
+
+Link QR sử dụng `/?from=heart`. Khi mở link này, người nhận sẽ thấy lời chào **Giáng sinh bình an, gửi em iuuu** trước khi vào cây thông. Link thông thường mở thẳng trải nghiệm cây thông.
+
+Sau khi deploy lên HTTPS, có thể tạo thiệp PNG chia sẻ, QR trái tim riêng và PDF khổ A6 bằng:
+
+```sh
+python -m pip install qrcode Pillow reportlab opencv-python numpy
+python scripts/create_card.py https://ten-du-an.vercel.app
+```
+
+Script dùng font Arial và Cambria trong `C:/Windows/Fonts`; tạo file trong `output/card` (không đưa lên Git). Mã QR giữ vùng trắng bao quanh, dùng mức sửa lỗi H và được kiểm tra quét lại trên cả thiệp đầy đủ lẫn ảnh thu nhỏ. Không bóp méo ma trận QR để tạo hình trái tim.
