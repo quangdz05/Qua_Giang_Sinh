@@ -3,6 +3,7 @@ import './layout.css';
 import './cute.css';
 import { ChristmasScene, RevealScene } from './scene';
 import { ChristmasAudio } from './audio';
+import { MotionAccess, ShakeDetector } from './motion';
 
 type Reward = { id: string; emoji: string; title: string; description: string };
 type Message = { id: string; title: string; message: string; signature: string; cat?: number; catCaption?: string; gift?: Reward };
@@ -103,6 +104,7 @@ let rewardBag: Reward[] = [];
 let previousReward = '';
 let revealScene: RevealScene | null = null;
 let christmas: ChristmasScene | null = null;
+let motionAccess: MotionAccess | null = null;
 const giftMessages = new Map<number, Message>();
 let lastFocus: HTMLElement | null = null;
 let toastTimer: ReturnType<typeof setTimeout>;
@@ -136,7 +138,8 @@ function updateStatus() {
   if (!christmas) return;
   const waiting = christmas.waiting;
   el('gift-hint').innerHTML = `${icon('gift')}<span>${waiting ? `${waiting} món quà đang chờ mở` : christmas.remaining ? 'Một chút yêu thương vẫn còn trên cây' : 'Bạn đã tìm thấy tất cả những món quà'}</span>`;
-  el('tree-caption').innerHTML = waiting ? `<span class="caption-spark">✧</span><span>${waiting} hộp quà · Chạm để mở</span><span class="caption-spark">✧</span>` : '<span class="orbit-line">⤺</span><span>Vuốt xoay cây · Lắc để nhận quà</span><span class="orbit-line right">⤻</span>';
+  const gestureHint = motionAccess?.state === 'waiting' && needsMotionPermission ? 'Chạm nhận quà một lần, rồi lắc nhẹ' : 'Vuốt xoay cây · Lắc để nhận quà';
+  el('tree-caption').innerHTML = waiting ? `<span class="caption-spark">✧</span><span>${waiting} hộp quà · Chạm để mở</span><span class="caption-spark">✧</span>` : `<span class="orbit-line">⤺</span><span>${gestureHint}</span><span class="orbit-line right">⤻</span>`;
   el('shake-button').innerHTML = `${icon(christmas.remaining ? 'shake' : 'rotate')}<span class="label-desktop">${christmas.remaining ? 'Lắc cây nhận quà' : 'Treo một mùa yêu thương mới'}</span><span class="label-mobile">${christmas.remaining ? 'Lắc nhận quà' : 'Treo quà mới'}</span>${icon('arrow', 'button-arrow')}`;
 }
 function shake() {
@@ -222,41 +225,46 @@ el('collection-button').addEventListener('click', showCollection);
 el('close-collection').addEventListener('click', () => collectionDialog.close());
 collectionDialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); lastFocus?.focus({ preventScroll: true }); });
 
-// Motion is on by default wherever the browser permits it.
-// Safari's mandatory permission request must originate in a user gesture.
+// Safari needs a trusted click (not pointerdown on a touch screen).
+// The listener stays installed after a retryable activation failure.
 type MotionPermission = typeof DeviceMotionEvent & { requestPermission?: () => Promise<string> };
+const motionApi = window.DeviceMotionEvent as MotionPermission | undefined;
+const needsMotionPermission = typeof motionApi?.requestPermission === 'function';
+const detector = new ShakeDetector();
 let motionEnabled = false;
-let lastMagnitude: number | null = null;
-let lastShake = 0;
-let lastMotionSample = 0;
-let shakeSamples = 0;
+let receivedMotion = false;
 function handleMotion(event: DeviceMotionEvent) {
-  const acceleration = event.accelerationIncludingGravity;
-  if (!acceleration || acceleration.x === null || acceleration.y === null || acceleration.z === null) return;
-  const magnitude = Math.hypot(acceleration.x, acceleration.y, acceleration.z), now = performance.now();
-  if (now - lastMotionSample > 500) { lastMagnitude = null; shakeSamples = 0; }
-  if (lastMagnitude !== null && Math.abs(magnitude - lastMagnitude) > 10) shakeSamples++;
-  else shakeSamples = Math.max(0, shakeSamples - .15);
-  if (shakeSamples >= 2 && now - lastShake > 2400) { lastShake = now; shakeSamples = 0; shake(); }
-  lastMagnitude = magnitude; lastMotionSample = now;
+  const validData = [event.acceleration, event.accelerationIncludingGravity].some(axes => axes && [axes.x, axes.y, axes.z].every(value => typeof value === 'number' && Number.isFinite(value)));
+  if (!validData) return;
+  if (!receivedMotion) {
+    receivedMotion = true; document.documentElement.dataset.motionData = 'ready';
+    if (needsMotionPermission) toast('Cảm biến đã sẵn sàng. Cầm chắc điện thoại rồi lắc nhẹ nhé.');
+  }
+  if (document.hidden || !christmas || giftDialog.open || collectionDialog.open || greetingDialog.open) { detector.reset(); return; }
+  if (detector.sample(event, performance.now())) shake();
 }
 function attachMotion() {
   if (motionEnabled) return;
   window.addEventListener('devicemotion', handleMotion, { passive: true }); motionEnabled = true;
+  if (navigator.maxTouchPoints > 0) setTimeout(() => {
+    if (!receivedMotion && !document.hidden) toast('Chưa nhận được chuyển động. Em thử mở trực tiếp trong Safari và cho phép cảm biến; nút nhận quà vẫn dùng được nhé.');
+  }, 5000);
 }
-function prepareMotion() {
-  if (!window.isSecureContext || !('DeviceMotionEvent' in window)) return;
-  const motionApi = DeviceMotionEvent as MotionPermission;
-  if (!motionApi.requestPermission) { attachMotion(); return; }
-  const request = () => {
-    document.removeEventListener('pointerdown', request);
-    document.removeEventListener('keydown', request);
-    void motionApi.requestPermission!().then(permission => { if (permission === 'granted') attachMotion(); }).catch(() => {});
-  };
-  document.addEventListener('pointerdown', request, { passive: true });
-  document.addEventListener('keydown', request);
+motionAccess = new MotionAccess({
+  available: window.isSecureContext && !!motionApi,
+  requestPermission: needsMotionPermission ? () => motionApi!.requestPermission!() : undefined,
+  attach: attachMotion,
+  onState: state => {
+    document.documentElement.dataset.motionPermission = state;
+    if (state === 'denied') toast('Safari chưa được cho phép cảm biến. Em tải lại trang và chọn “Cho phép” khi được hỏi; vẫn có thể chạm nút nhận quà nhé.');
+    updateStatus();
+  },
+});
+if (needsMotionPermission) {
+  document.addEventListener('click', () => { void motionAccess?.requestFromGesture(); }, { capture: true });
+  document.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') void motionAccess?.requestFromGesture(); }, { capture: true });
 }
-prepareMotion();
+document.addEventListener('visibilitychange', () => detector.reset());
 
 async function init() {
   updateCount();
@@ -288,6 +296,7 @@ async function init() {
   try {
     christmas = new ChristmasScene(el('tree-stage'));
     christmas.onGift = openGift; christmas.onLanded = updateStatus; christmas.onImpact = intensity => audio.land(intensity);
+    updateStatus();
     el('tree-stage').setAttribute('aria-busy', 'false');
     el('scene-loader').classList.add('loaded');
     setTimeout(() => el('scene-loader').remove(), 650);

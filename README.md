@@ -58,7 +58,9 @@ Mở `public/messages.json`. Nội dung hiện được viết theo cách xưng 
 
 ## Lắc trên điện thoại
 
-Mở bản triển khai HTTPS trên điện thoại. Cảm biến lắc tự hoạt động trên trình duyệt cho phép. Trên Safari hoặc trình duyệt yêu cầu quyền, trang xin quyền cảm biến ở lần chạm đầu tiên. Không có công tắc bật/tắt riêng. Nếu không hỗ trợ hoặc không cấp quyền, nút nhận quà vẫn hoạt động. Website không dùng camera.
+Mở bản triển khai HTTPS trên điện thoại. Cảm biến lắc tự hoạt động trên trình duyệt cho phép. Trên iPhone Safari, chạm **Mở quà của anh** hoặc **Lắc nhận quà** một lần, rồi chọn **Cho phép** trong câu hỏi về chuyển động. Trang xin quyền ngay trong sự kiện `click` để đáp ứng yêu cầu kích hoạt của Safari; không dùng `pointerdown` cho bước này. Không có công tắc bật/tắt riêng. Nếu không hỗ trợ hoặc không cấp quyền, nút nhận quà vẫn hoạt động. Website không dùng camera.
+
+Bộ nhận diện trong `src/motion.ts` theo dõi gia tốc theo từng trục để nhận được cả những cú lắc trái–phải có độ lớn bằng nhau, ưu tiên gia tốc đã loại trọng lực và có phương án dự phòng. Cần hai nhịp chuyển động, có thời gian chờ để tránh rơi quà liên tục. Chạy `npm test` để kiểm tra nhận diện và luồng xin quyền. Việc thử lắc thật vẫn cần iPhone có cảm biến.
 
 Địa chỉ `127.0.0.1` chỉ dành cho máy đang chạy. Để thử trên điện thoại nên triển khai bản tĩnh lên HTTPS; truy cập IP LAN qua HTTP không bảo đảm cảm biến hoạt động.
 
