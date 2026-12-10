@@ -4,4 +4,5 @@ output
 tmp
 node_modules
 scripts
+cards
 *.log

@@ -2,6 +2,12 @@
 
 Frontend Giáng sinh với cây thông 3D, xoay 360°, lắc điện thoại để quà rơi và chạm hộp quà để mở lời chúc. Xây dựng bằng TypeScript, Three.js và Vite. Không cần backend.
 
+Website: https://qua-giang-sinh.vercel.app/
+
+Link trong QR: https://qua-giang-sinh.vercel.app/?from=heart
+
+Thiệp đã xuất tại [`cards/`](./cards/README.md): PNG để gửi, PDF A6 để in và QR trái tim riêng. QR đã được kiểm tra giải mã lại trên ảnh gốc, ảnh thu nhỏ và bản PDF đã render.
+
 ## Chạy trên máy
 
 ```sh
@@ -88,3 +94,9 @@ python scripts/create_card.py https://ten-du-an.vercel.app
 ```
 
 Script dùng font Arial và Cambria trong `C:/Windows/Fonts`; tạo file trong `output/card` (không đưa lên Git). Mã QR giữ vùng trắng bao quanh, dùng mức sửa lỗi H và được kiểm tra quét lại trên cả thiệp đầy đủ lẫn ảnh thu nhỏ. Không bóp méo ma trận QR để tạo hình trái tim.
+
+## Cập nhật bản Vercel
+
+Website đã được triển khai production bằng Vercel CLI vào team `quangdz6`, project `qua-giang-sinh`. Sau khi đăng nhập và liên kết project, cập nhật bằng `npx vercel --prod`.
+
+Kết nối tự deploy từ GitHub chưa được bật vì tài khoản Vercel chưa có GitHub Login Connection. Khi cần, liên kết GitHub trong Vercel Account Settings → Authentication rồi chạy `npx vercel git connect`. Việc này không ảnh hưởng website production hiện tại.
