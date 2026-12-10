@@ -1,0 +1,130 @@
+[
+  {
+    "id": "an-lanh",
+    "title": "Giáng sinh có em",
+    "message": "Giáng sinh này, anh mong em luôn vui, luôn bình an và luôn biết rằng mình được yêu thương. Còn phần làm em cười, cứ để anh thử mỗi ngày nhé.",
+    "signature": "Anh gửi em một mùa thật ấm",
+    "cat": 0,
+    "catCaption": "Mèo giao quà, anh giao yêu thương."
+  },
+  {
+    "id": "phep-mau",
+    "title": "Điều ước của anh",
+    "message": "Nếu được ước một điều dưới cây thông, anh sẽ ước em thật hạnh phúc. Và nếu em đồng ý, anh muốn được góp một phần nhỏ trong niềm hạnh phúc ấy.",
+    "signature": "Điều ước có tên em",
+    "cat": 3,
+    "catCaption": "Ủa, mở quà hay mở thêm yêu thương vậy?"
+  },
+  {
+    "id": "nha",
+    "title": "Một chỗ dựa cho em",
+    "message": "Khi thế giới ngoài kia làm em mệt, em có thể kể anh nghe. Anh không hứa biết cách giải quyết mọi chuyện, nhưng anh muốn lắng nghe và ở bên em.",
+    "signature": "Mệt rồi thì tựa anh một chút",
+    "cat": 1,
+    "catCaption": "Tim em mệt chưa? Có anh đỡ nè."
+  },
+  {
+    "id": "ban-xung-dang",
+    "title": "Hôm nay để anh cưng",
+    "message": "Em đã cố gắng nhiều rồi. Hôm nay cho mình nghỉ một chút nhé: ăn món em thích, nghe bài em thích, còn anh thì thích được ở cạnh em.",
+    "signature": "Không cần giỏi mọi lúc, em nhé",
+    "cat": 2,
+    "catCaption": "Em nghỉ đi, đáng yêu để anh lo."
+  },
+  {
+    "id": "khoi-dau",
+    "title": "Những ngày mình cùng đón",
+    "message": "Mong năm mới mang đến cho em nhiều điều tốt đẹp. Anh cũng mong mình sẽ có thêm những buổi hẹn, những tấm ảnh đôi và những chuyện nhỏ để cùng nhớ.",
+    "signature": "Cùng anh gom thêm kỷ niệm nhé",
+    "cat": 3,
+    "catCaption": "Lịch năm mới: thêm thật nhiều buổi hẹn."
+  },
+  {
+    "id": "hanh-phuc",
+    "title": "Điều anh thích nhất",
+    "message": "Anh thích những điều rất nhỏ: nghe em kể chuyện, nhìn em cười, cùng em chọn món ăn. Có em, một buổi đi chơi bình thường cũng thành điều anh mong đợi.",
+    "signature": "Niềm vui của anh có em trong đó",
+    "cat": 0,
+    "catCaption": "Có đồ ăn, có anh, có em. Đủ bộ!"
+  },
+  {
+    "id": "yeu-thuong",
+    "title": "Cứ là em thôi",
+    "message": "Ở bên anh, em không cần lúc nào cũng vui hay mạnh mẽ. Cứ là em thôi, kể cả những ngày hơi vụng về. Anh muốn thương cả những điều rất thật ấy.",
+    "signature": "Em không cần hoàn hảo để được anh thương",
+    "cat": 1,
+    "catCaption": "Hơi mít ướt một xíu vẫn được anh cưng."
+  },
+  {
+    "id": "ngay-mai",
+    "title": "Ngủ ngon nhé, em yêu",
+    "message": "Đêm nay em ngủ thật ngon nhé. Những điều chưa xong có thể để mai tính tiếp. Anh gửi em một cái ôm qua màn hình và một lời chúc mơ thật đẹp.",
+    "signature": "Chúc em một giấc ngủ thật êm",
+    "cat": 2,
+    "catCaption": "Cuộn chăn trước, nhớ anh sau cũng được."
+  },
+  {
+    "id": "uoc-mo",
+    "title": "Anh cổ vũ cho em",
+    "message": "Anh mong em có đủ tự tin để theo đuổi điều mình thích. Cứ đi theo ước mơ của em nhé; anh muốn là người nghe em kể và vui cùng em trên từng chặng nhỏ.",
+    "signature": "Trong đội cổ vũ của em luôn có anh",
+    "cat": 3,
+    "catCaption": "Fan cứng của em: anh và con mèo này."
+  },
+  {
+    "id": "gap-go",
+    "title": "Mình hẹn nhau nhé",
+    "message": "Mình dành một buổi chỉ để ở cạnh nhau nhé: đi ngắm đèn, ăn một món nóng rồi chụp thêm một tấm ảnh đôi. Không cần lịch trình cầu kỳ, có em là anh vui rồi.",
+    "signature": "Anh để dành một buổi hẹn cho em",
+    "cat": 0,
+    "catCaption": "Em chọn outfit, anh chọn được đi cùng em."
+  },
+  {
+    "id": "suc-khoe",
+    "title": "Nhớ chăm sóc em nhé",
+    "message": "Anh mong em ăn ngon, ngủ đủ và khỏe mạnh. Nếu bận quá thì mình cùng nhắc nhau chăm sóc bản thân nhé. Anh còn muốn cùng em đi thật nhiều nơi nữa.",
+    "signature": "Người yêu của anh nhớ giữ ấm nha",
+    "cat": 1,
+    "catCaption": "Em giữ ấm, còn anh giữ lịch hẹn."
+  },
+  {
+    "id": "hanh-trinh",
+    "title": "Anh tự hào về em",
+    "message": "Anh thấy những cố gắng của em, kể cả những điều em ít kể ra. Em không phải làm tốt mọi thứ mới đáng được yêu thương. Hôm nay, anh muốn nói: em giỏi lắm rồi.",
+    "signature": "Cho anh ôm em một cái nhé",
+    "cat": 2,
+    "catCaption": "Chứng nhận: em xứng đáng được ôm."
+  },
+  {
+    "id": "tu-te",
+    "title": "Cảm ơn vì có em",
+    "message": "Cảm ơn em vì đã bước vào cuộc sống của anh và cho anh cơ hội được yêu thương em. Mong anh cũng mang đến cho em những ngày nhẹ lòng và nhiều tiếng cười.",
+    "signature": "Thật vui vì người ấy là em",
+    "cat": 1,
+    "catCaption": "Mèo được cưng, em cũng được anh cưng."
+  },
+  {
+    "id": "bat-ngo",
+    "title": "Bất ngờ nhỏ cho em",
+    "message": "Anh giấu một chút thương trong những hộp quà này, mong em mở ra sẽ mỉm cười. Nếu vẫn chưa đủ vui, cho anh xin thêm một buổi hẹn để bù bằng món em thích nhé.",
+    "signature": "Người chuẩn bị quà: anh yêu của em",
+    "cat": 3,
+    "catCaption": "Quà của anh, người nhận phải là em."
+  },
+  {
+    "id": "cham-lai",
+    "title": "Chậm lại cùng anh",
+    "message": "Có hôm mình chẳng cần đi đâu xa, chỉ cần ngồi cạnh nhau và kể chuyện linh tinh. Anh mong giữa những ngày bận rộn, hai đứa vẫn dành được những khoảng nhỏ như thế.",
+    "signature": "Một chút thời gian, chỉ có anh và em",
+    "cat": 2,
+    "catCaption": "Hẹn hò kiểu hôm nay: ngồi cạnh anh là được."
+  },
+  {
+    "id": "mua-dong",
+    "title": "Giáng sinh của hai đứa",
+    "message": "Giáng sinh vui vẻ nhé, em yêu. Anh mong mùa lễ này sẽ có thật nhiều khoảnh khắc hai đứa cùng cười, cùng nắm tay và thấy ấm áp vì có nhau.",
+    "signature": "Thương em, từ anh yêu",
+    "cat": 0,
+    "catCaption": "Ngoài trời lạnh, trong tim anh có em."
+  }
+]

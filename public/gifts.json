@@ -1,0 +1,14 @@
+[
+  { "id": "kiss", "emoji": "💋", "title": "Một nụ hôn từ anh", "description": "Anh để dành em một nụ hôn. Khi nào em muốn nhận thì nhắc anh bằng một nụ cười nhé." },
+  { "id": "hug", "emoji": "🫂", "title": "Một cái ôm ấm áp", "description": "Một vòng tay thật ấm từ anh yêu. Em muốn ôm một chút hay lâu hơn cũng được, anh không vội đâu." },
+  { "id": "cocoa", "emoji": "☕", "title": "Một ly cacao anh mua", "description": "Mình chọn một góc quán ấm, gọi cacao rồi ngồi kể chuyện. Ly của em để anh mời nhé." },
+  { "id": "date", "emoji": "🎄", "title": "Một buổi đi chơi cùng anh yêu", "description": "Em chọn nơi muốn đến, anh để dành thời gian. Mình đi ngắm đèn và ăn một món em thích nhé." },
+  { "id": "listen", "emoji": "💌", "title": "Một buổi anh nghe em kể", "description": "Em cứ kể chuyện vui, chuyện buồn hay chuyện linh tinh. Anh sẽ để điện thoại xuống và nghe em thật lòng." },
+  { "id": "compliment", "emoji": "🌷", "title": "Một lời thương từ anh", "description": "Anh thích cách em là chính mình. Không phải vì em hoàn hảo, mà vì những điều rất riêng khiến em là em." },
+  { "id": "rest", "emoji": "🧸", "title": "Một ngày được anh cưng", "description": "Hôm ấy em chọn điều mình thích: đi chơi, ăn ngon hay chỉ nghỉ ngơi. Anh xin nhận phần chăm sóc em." },
+  { "id": "snack", "emoji": "🍜", "title": "Một bữa ăn món em thích", "description": "Em chọn món, anh mời bữa này. Nhiệm vụ của em là ăn ngon và kể anh nghe hôm nay thế nào." },
+  { "id": "hand", "emoji": "🤝", "title": "Một buổi dạo phố nắm tay", "description": "Mình đi chậm một chút, ghé những chỗ em muốn. Nếu em thích, cho anh nắm tay suốt buổi nhé." },
+  { "id": "wish", "emoji": "🌟", "title": "Một điều ước cùng anh", "description": "Mình cùng ước dưới ánh đèn Giáng sinh. Anh muốn nghe điều em mong và cùng em làm một điều nhỏ để bắt đầu." },
+  { "id": "movie", "emoji": "🎬", "title": "Một buổi xem phim cùng anh", "description": "Em chọn phim, anh chuẩn bị đồ ăn vặt. Phim hay hay dở cũng được, miễn là được ngồi cạnh em." },
+  { "id": "photo", "emoji": "📸", "title": "Một tấm ảnh đôi thật xinh", "description": "Mình chụp thêm một tấm ảnh kỷ niệm nhé. Anh sẽ kiên nhẫn chụp lại đến khi em chọn được tấm mình thích." }
+]

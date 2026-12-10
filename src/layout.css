@@ -1,0 +1,120 @@
+/* The scene is the primary experience; text and controls form a quiet HUD. */
+.experience {
+  height: 100svh;
+  min-height: 560px;
+  background: radial-gradient(ellipse at 50% 46%, #19412d55, transparent 65%), #061b15;
+}
+.ambient-one { right: calc(50% - 250px); top: 13%; }
+.site-header { height: 78px; }
+.brand { font-size: 23px; }
+.intro { left: 5.2vw; right: auto; top: 94px; max-width: none; }
+.intro h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.4;
+  letter-spacing: -.65px;
+  font-weight: 500;
+  color: #d5c49f;
+}
+.intro h1 em { display: inline; color: #d6b87a; }
+.tree-stage { top: 64px; bottom: 108px; right: 0; width: 100%; }
+.tree-caption {
+  left: 0;
+  right: 0;
+  width: 100%;
+  bottom: 82px;
+  gap: 12px;
+  font-size: 10px;
+  color: #b0b59b;
+}
+.orbit-line { font-size: 25px; }
+.actions {
+  left: 0;
+  right: 0;
+  bottom: 23px;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ready .actions { animation: none; }
+.shake-button {
+  width: auto;
+  min-width: 166px;
+  min-height: 45px;
+  padding: 10px 23px;
+  font-size: 12px;
+  gap: 9px;
+  box-shadow: inset 0 0 0 1px #fbe6b7, inset 0 0 0 3px #9d6b2c35, 0 2px 0 #52351e77, 0 4px 22px #e8b65a12;
+}
+.shake-button > .icon:first-child { width: 20px; height: 20px; }
+.shake-button > .button-arrow, .shake-button > .label-desktop { display: none; }
+.shake-button > .label-mobile { display: inline; }
+.shake-button:before { inset: 4px; }
+.gift-hint, .shake-helper {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.header-right .collection-button {
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid #c4a56738;
+  border-radius: 24px;
+  background: #10291d66;
+  color: #d5c59e;
+  gap: 8px;
+  font-size: 10px;
+  transition: border-color .2s, background .2s;
+}
+.header-right .collection-button:hover { border-color: #c4a56788; background: #203d2b; }
+.header-right .collection-button > .icon { width: 15px; height: 15px; }
+.header-right .count-badge { min-width: 18px; font-size: 8px; }
+.scene-keyboard { top: 45%; bottom: auto; right: 4%; }
+.site-footer { display: none; }
+
+@media (max-width: 760px) {
+  .experience { min-height: 480px; }
+  .experience:before { inset: 8px; border-radius: 19px; }
+  .site-header { height: 66px; padding: 0 23px; }
+  .brand { font-size: 20px; }
+  .brand .sprig { width: 34px; }
+  .header-right .collection-button { min-height: 36px; padding: 7px 10px; font-size: 9px; gap: 6px; }
+  .header-right .collection-button > .icon { width: 13px; height: 13px; }
+  .header-right .count-badge { font-size: 7px; min-width: 16px; padding: 1px 3px; }
+  .intro { top: 73px; left: 16px; right: 16px; text-align: center; }
+  .intro h1 { font-size: 21px; letter-spacing: -.6px; color: #d5c49f; }
+  .intro h1 em { display: inline; }
+  .tree-stage { top: 103px; bottom: 106px; right: 0; width: 100%; }
+  .tree-caption { bottom: 80px; font-size: 9px; gap: 10px; }
+  .orbit-line { font-size: 23px; }
+  .actions { bottom: max(22px, env(safe-area-inset-bottom)); left: 0; right: 0; width: max-content; }
+  .shake-button { min-width: 155px; min-height: 44px; padding: 10px 21px; font-size: 11px; }
+  .shake-button > .icon:first-child { width: 19px; height: 19px; }
+  .scene-keyboard { display: none; }
+  .ambient-one { right: calc(50% - 150px); top: 15%; }
+  .toast { bottom: 82px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 18px; }
+  .site-header { padding: 0 20px; }
+  .brand .sprig { width: 29px; }
+  .intro h1 { font-size: 19px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .experience { height: 100svh; min-height: 360px; }
+  .site-header { height: 59px; }
+  .intro { top: 66px; left: 5.2vw; right: auto; }
+  .intro h1 { font-size: 20px; }
+  .tree-stage { top: 13px; bottom: 88px; }
+  .tree-caption { bottom: 66px; font-size: 8px; }
+  .actions { bottom: 14px; }
+  .shake-button { min-height: 39px; padding: 8px 20px; }
+}

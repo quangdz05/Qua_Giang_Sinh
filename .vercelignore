@@ -1,0 +1,7 @@
+.git
+.tools
+output
+tmp
+node_modules
+scripts
+*.log
